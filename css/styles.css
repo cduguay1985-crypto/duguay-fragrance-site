@@ -407,3 +407,4 @@ body.sample-open { overflow: hidden; }
 /* Forms switched off (<html data-forms="off">): hide every form and the links to them.
    Set data-forms="on" once a forms backend is connected. */
 [data-forms="off"] [data-needs-forms] { display: none !important; }
+[data-forms="on"] [data-without-forms] { display: none !important; }
