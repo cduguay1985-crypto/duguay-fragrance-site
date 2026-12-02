@@ -297,6 +297,26 @@ body.sample-open { overflow: hidden; }
 .product__note { color: var(--mist); max-width: 36ch; }
 .product__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
 
+/* ---------- In Hand (size reference + share offer) ---------- */
+.in-hand { background: linear-gradient(180deg, var(--midnight), var(--navy)); border-top: 1px solid var(--line); }
+.in-hand__inner {
+  max-width: 72rem; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter-r);
+  padding-block: clamp(4.5rem, 10vw, 7.5rem);
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(2rem, 5vw, 3rem);
+}
+.in-hand__head { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+.in-hand__head .section-lede { margin-inline: auto; }
+.in-hand__photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); width: 100%; max-width: 56rem; }
+.in-hand__photo { margin: 0; }
+.in-hand__photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; }
+.in-hand__offer {
+  display: flex; flex-direction: column; gap: 0.6rem; max-width: 36rem; padding: 1.4rem 1.75rem;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: radial-gradient(ellipse 80% 140% at 50% 120%, rgba(199, 154, 75, 0.16), transparent 65%), rgba(7, 11, 18, 0.35);
+}
+.in-hand__offer-title { font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--champagne); }
+@media (max-width: 40rem) { .in-hand__photos { grid-template-columns: 1fr; max-width: 26rem; } }
+
 /* ---------- Waitlist ---------- */
 .waitlist {
   background:
