@@ -2,6 +2,7 @@
    submission through whichever backend adapter the page loaded. */
 (function () {
   "use strict";
+  if (document.documentElement.getAttribute("data-forms") === "off") return; // forms hidden until a backend is connected
   var V = window.DuguayValidation;
   var backend = window.DuguayBackend;
 

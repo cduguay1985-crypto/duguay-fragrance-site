@@ -1,6 +1,7 @@
 /* SampleDialog: opens the free sample request form from the Scent box. */
 (function () {
   "use strict";
+  if (document.documentElement.getAttribute("data-forms") === "off") return; // forms hidden until a backend is connected
   var dialog = document.getElementById("sample-dialog");
   var openers = document.querySelectorAll("[data-sample-open]");
   if (!dialog || !openers.length) return;
