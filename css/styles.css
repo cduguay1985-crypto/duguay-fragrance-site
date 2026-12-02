@@ -306,6 +306,7 @@ body.sample-open { overflow: hidden; }
 }
 .in-hand__head { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
 .in-hand__head .section-lede { margin-inline: auto; }
+.in-hand__head .section-title { font-family: "Playfair Display", var(--font-display); font-weight: 400; letter-spacing: 0.01em; }
 .in-hand__photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); width: 100%; max-width: 56rem; }
 .in-hand__photo { margin: 0; }
 .in-hand__photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; }
