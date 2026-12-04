@@ -1,8 +1,8 @@
 /* Duguay Fragrance
    (No italics anywhere, by brand direction. Images take 10px corners.)
-   Layout: cinematic full-bleed film hero, then quiet alternating bands
-   (product, waitlist, designer, contact) on midnight and deep navy grounds,
-   with gold used only for marks of intent: buttons, rules, the price. */
+   Layout: cinematic full-bleed film hero on midnight, then quiet bands
+   (product, offer, designer) on a warm cream ground (#f7efe7, see the
+   Light theme block near the end), with gold for marks of intent. */
 :root {
   --midnight: #070b12;
   --navy: #0b1626;
@@ -113,8 +113,8 @@ body::before {
   position: relative; z-index: 3; margin: 0; min-height: var(--banner-h);
   display: flex; align-items: center; justify-content: center; text-align: center;
   padding: 0.35rem var(--gutter-r) 0.35rem var(--gutter);
-  font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.45; color: var(--midnight);
-  background: linear-gradient(90deg, #b8893f, var(--champagne) 50%, #b8893f);
+  font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.45; color: #070b12;
+  background: linear-gradient(90deg, #b8893f, #e4cfa0 50%, #b8893f);
 }
 .site-header__inner {
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
@@ -435,6 +435,41 @@ body.sample-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ---------- Light theme (#f7efe7) ----------
+   The hero and the film popup stay dark (they sit on the video). Everything
+   else sits on a warm cream ground: the colour tokens are re-pointed to ink
+   and deep gold inside these areas, so existing rules read well on cream. */
+:root { --cream: #f7efe7; --ink: #14202e; }
+body, body::before { background: var(--cream); }
+body { color: var(--ink); color-scheme: light; }
+main > section:not(.hero), .site-footer, .sample-dialog,
+.site-header.is-solid, body.nav-open .site-header, .site-nav {
+  --ivory: var(--ink);
+  --mist: rgba(20, 32, 46, 0.74);
+  --champagne: #85601f;
+  --sunset-gold: #9c7130;
+  --line: rgba(133, 96, 31, 0.26);
+  --error: #a8391f;
+}
+main > section:not(.hero), .site-footer { background: var(--cream); color: var(--ink); }
+.site-header.is-solid { background: rgba(247, 239, 231, 0.94); }
+body.nav-open .site-header { background: var(--cream); }
+@media (max-width: 52rem) { .site-nav { background: var(--cream); } }
+.product__media { box-shadow: 0 24px 60px rgba(20, 32, 46, 0.18); }
+.scent { background: rgba(255, 255, 255, 0.5); }
+.button--gold { color: var(--ink); border-color: rgba(133, 96, 31, 0.45); }
+.button--outline { background-image: linear-gradient(180deg, rgba(199, 154, 75, 0.14), rgba(199, 154, 75, 0.03)); }
+.button--outline:hover { color: var(--ink); }
+.hero .button--outline { background-image: linear-gradient(180deg, rgba(228, 207, 160, 0.16), rgba(228, 207, 160, 0.03)); }
+.button--muted { background-image: linear-gradient(180deg, rgba(20, 32, 46, 0.06), rgba(20, 32, 46, 0.02)); }
+.field input, .field textarea { background: rgba(255, 255, 255, 0.6); border-bottom-color: rgba(20, 32, 46, 0.35); }
+.field textarea { border-color: rgba(20, 32, 46, 0.25); }
+.field input:hover, .field textarea:hover { border-color: rgba(20, 32, 46, 0.6); }
+.field input:focus, .field textarea:focus { background: #fff; }
+.sample-dialog { background: var(--cream); }
+.sample-dialog::backdrop { background: rgba(20, 32, 46, 0.55); }
+.site-footer__legal { color: rgba(20, 32, 46, 0.6); }
 
 /* Forms switched off (<html data-forms="off">): hide every form and the links to them.
    Set data-forms="on" once a forms backend is connected. */
